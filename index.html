@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🦗 Dế Mèn Phiêu Lưu Ký</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ROOT VARIABLES & RESET
+============================================================ */
+:root {
+  --green-dark:  #2E7D32;
+  --green-mid:   #388E3C;
+  --green-light: #81C784;
+  --yellow:      #FFD54F;
+  --brown:       #8D6E63;
+  --orange:      #FFA726;
+  --red-soft:    #EF5350;
+  --cream:       #FFFBEA;
+  --ivory:       #FAF9F6;
+  --txt:         #1a1a1a;
+  --txt-mid:     #444;
+  --shadow:      0 4px 24px rgba(0,0,0,.10);
+  --shadow-lg:   0 8px 40px rgba(0,0,0,.15);
+  --radius:      20px;
+  --radius-sm:   12px;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family:'Nunito', sans-serif;
+  background:var(--cream);
+  color:var(--txt);
+  overflow-x:hidden;
+}
+h1,h2,h3,h4 { font-family:'Baloo 2', cursive; }
+a { text-decoration:none; }
+button { cursor:pointer; font-family:'Nunito', sans-serif; }
+img { max-width:100%; }
+
+/* ============================================================
+   SCROLL-TO-TOP
+============================================================ */
+#scrollTop {
+  position:fixed; bottom:28px; right:20px; z-index:999;
+  width:46px; height:46px; border-radius:50%;
+  background:var(--green-dark); color:#fff; border:none;
+  font-size:1.3rem; box-shadow:var(--shadow);
+  opacity:0; pointer-events:none;
+  transition:opacity .3s, transform .3s;
+}
+#scrollTop.show { opacity:1; pointer-events:all; }
+#scrollTop:hover { transform:translateY(-4px); }
+
+/* ============================================================
+   HERO
+============================================================ */
+#hero {
+  min-height:100vh;
+  background:linear-gradient(175deg,#87CEEB 0%,#B8E8FF 25%,#C5F0A4 60%,#81C784 100%);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+  padding:20px 20px 140px;
+}
+
+/* Sun */
+.sun {
+  position:absolute; top:52px; right:12%;
+  width:88px; height:88px;
+  background:radial-gradient(circle,#FFF176 30%,#FFD54F 80%);
+  border-radius:50%;
+  box-shadow:0 0 0 16px rgba(255,213,79,.18), 0 0 60px rgba(255,213,79,.35);
+  animation:sunPulse 4s ease-in-out infinite;
+}
+@keyframes sunPulse {
+  0%,100%{ box-shadow:0 0 0 16px rgba(255,213,79,.18),0 0 60px rgba(255,213,79,.35); }
+  50%    { box-shadow:0 0 0 24px rgba(255,213,79,.12),0 0 90px rgba(255,213,79,.45); }
+}
+
+/* Clouds */
+.cloud {
+  position:absolute; background:#fff; border-radius:50px; opacity:.85;
+  animation:cloudDrift linear infinite alternate;
+}
+.cloud::before,.cloud::after { content:''; position:absolute; background:#fff; border-radius:50%; }
+.c1{ width:130px;height:42px; top:78px; left:8%;  animation-duration:9s; }
+.c1::before{ width:64px;height:64px; top:-32px; left:18px; }
+.c1::after { width:44px;height:44px; top:-22px; left:68px; }
+.c2{ width:90px; height:30px; top:130px;left:38%; animation-duration:13s; }
+.c2::before{ width:44px;height:44px; top:-22px; left:10px; }
+.c2::after { width:32px;height:32px; top:-16px; left:46px; }
+.c3{ width:70px; height:24px; top:60px; left:60%; animation-duration:7s; }
+.c3::before{ width:36px;height:36px; top:-18px; left:8px; }
+.c3::after { width:24px;height:24px; top:-12px; left:36px; }
+@keyframes cloudDrift {
+  from{ transform:translateX(0); }
+  to  { transform:translateX(28px); }
+}
+
+/* Hero content */
+.hero-inner {
+  text-align:center; position:relative; z-index:5;
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+}
+.hero-cricket {
+  font-size:clamp(72px,12vw,108px);
+  animation:cricketBob 2.4s ease-in-out infinite;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.18));
+  line-height:1;
+}
+@keyframes cricketBob {
+  0%,100%{ transform:translateY(0) rotate(-5deg); }
+  50%    { transform:translateY(-18px) rotate(5deg); }
+}
+.hero-title {
+  font-size:clamp(2rem,7vw,4.2rem);
+  font-weight:800; color:var(--green-dark);
+  text-shadow:2px 3px 0 rgba(255,255,255,.7);
+  line-height:1.1;
+}
+.hero-subtitle {
+  font-size:.92rem; color:var(--green-dark); opacity:.75; font-style:italic;
+}
+#hero-text {
+  font-size:clamp(1rem,2.8vw,1.3rem); font-weight:600;
+  color:var(--txt-mid); min-height:56px; max-width:560px;
+  line-height:1.55;
+}
+.cursor-blink {
+  display:inline-block; width:2px; height:1.1em;
+  background:var(--green-dark); animation:blink .7s step-end infinite;
+  vertical-align:text-bottom; margin-left:2px;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+.hero-btn {
+  margin-top:8px;
+  padding:14px 40px;
+  background:linear-gradient(135deg,#E65100,var(--orange),var(--yellow));
+  border:none; border-radius:50px;
+  font-family:'Baloo 2', cursive; font-size:1.1rem; font-weight:700;
+  color:#fff; letter-spacing:.5px;
+  box-shadow:0 6px 24px rgba(255,167,38,.45);
+  transition:transform .25s, box-shadow .25s;
+  display:inline-block;
+}
+.hero-btn:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(255,167,38,.5); }
+
+/* Grass bottom */
+.grass-bottom {
+  position:absolute; bottom:-2px; left:0; width:100%; pointer-events:none;
+}
+.grass-blade {
+  transform-origin:bottom center;
+  animation:swayGrass ease-in-out infinite alternate;
+}
+@keyframes swayGrass {
+  from{ transform:rotate(-6deg); }
+  to  { transform:rotate(6deg); }
+}
+
+/* ============================================================
+   SHARED UTILITIES
+============================================================ */
+.section { padding:72px 20px; }
+.container { max-width:1080px; margin:0 auto; }
+.sec-title {
+  font-size:clamp(1.7rem,4.5vw,2.6rem); color:var(--green-dark);
+  text-align:center; margin-bottom:6px;
+}
+.sec-sub {
+  text-align:center; color:var(--brown); margin-bottom:44px;
+  font-size:.95rem;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity:0; transform:translateY(36px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.show { opacity:1; transform:none; }
+
+/* Section wave top */
+.wave-top { display:block; width:100%; }
+
+/* ============================================================
+   SECTION 1 – AUTHOR & WORK
+============================================================ */
+#author { background:var(--ivory); }
+
+.author-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:32px;
+}
+@media(max-width:700px){ .author-grid{ grid-template-columns:1fr; } }
+
+.card {
+  background:#fff; border-radius:var(--radius);
+  padding:30px 28px; box-shadow:var(--shadow);
+}
+.card-green  { border-left:5px solid var(--green-dark); }
+.card-orange { border-left:5px solid var(--orange); }
+
+.author-avatar {
+  width:72px; height:72px; border-radius:50%;
+  background:linear-gradient(135deg,var(--green-light),var(--green-dark));
+  display:flex; align-items:center; justify-content:center;
+  font-size:32px; margin-bottom:14px;
+}
+.author-name { font-size:1.45rem; color:var(--green-dark); margin-bottom:4px; }
+.author-real { font-size:.82rem; color:var(--brown); margin-bottom:14px; }
+.info-row { display:flex; gap:8px; margin:7px 0; align-items:flex-start; }
+.info-icon { font-size:.95rem; flex-shrink:0; margin-top:1px; }
+.info-text { font-size:.88rem; color:var(--txt-mid); line-height:1.45; }
+.tag-wrap { margin-top:18px; }
+.tag-label { font-weight:700; color:var(--green-dark); font-size:.88rem; margin-bottom:8px; }
+.tag {
+  display:inline-block; background:var(--cream);
+  border:1.5px solid var(--green-light); border-radius:20px;
+  padding:4px 13px; font-size:.78rem; margin:3px;
+  color:var(--green-dark); font-weight:600;
+}
+
+.book-title { font-size:1.35rem; color:var(--orange); margin-bottom:18px; }
+.binfo { padding:11px 0; border-bottom:1px solid #f0f0f0; }
+.binfo:last-child { border:none; }
+.binfo-label {
+  font-size:.72rem; text-transform:uppercase;
+  color:var(--green-dark); font-weight:800; letter-spacing:1px;
+}
+.binfo-val { font-size:.88rem; color:var(--txt-mid); margin-top:4px; line-height:1.5; }
+
+/* Timeline */
+.timeline { margin-top:48px; }
+.timeline-head { font-size:1.15rem; color:var(--green-dark); text-align:center; margin-bottom:28px; }
+.tl-track {
+  display:flex; justify-content:space-between;
+  position:relative; gap:12px; flex-wrap:wrap;
+}
+.tl-track::before {
+  content:''; position:absolute; top:20px; left:0; right:0;
+  height:3px;
+  background:linear-gradient(to right,var(--green-dark),var(--green-light),var(--yellow));
+  border-radius:2px;
+}
+@media(max-width:600px){
+  .tl-track{ flex-direction:column; }
+  .tl-track::before{ display:none; }
+}
+.tl-item { flex:1; min-width:70px; text-align:center; position:relative; }
+.tl-dot {
+  width:42px; height:42px; border-radius:50%;
+  background:var(--green-dark); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:.75rem; margin:0 auto 8px;
+  position:relative; z-index:1; border:3px solid #fff;
+  box-shadow:0 0 0 3px var(--green-dark);
+}
+.tl-text { font-size:.78rem; color:var(--txt-mid); line-height:1.35; }
+
+/* ============================================================
+   QUOTE STRIP
+============================================================ */
+.quote-strip {
+  background:linear-gradient(135deg,#1B5E20,var(--green-dark));
+  padding:52px 24px;
+  text-align:center;
+}
+.quote-strip p {
+  font-family:'Baloo 2', cursive;
+  font-size:clamp(1.05rem,3vw,1.7rem);
+  color:var(--yellow); max-width:680px;
+  margin:0 auto; line-height:1.65;
+}
+.quote-strip p::before{ content:'❝ '; }
+.quote-strip p::after { content:' ❞'; }
+
+/* ============================================================
+   SECTION 2 – JOURNEY
+============================================================ */
+#journey { background:var(--cream); }
+
+.journey-wrap { max-width:820px; margin:0 auto; }
+
+.j-stop {
+  display:flex; gap:20px; align-items:flex-start;
+  background:#fff; border-radius:var(--radius);
+  padding:22px 26px; margin:20px 0;
+  box-shadow:var(--shadow);
+  opacity:0; transform:translateX(-50px);
+  transition:opacity .55s ease, transform .55s ease;
+}
+.j-stop.even { flex-direction:row-reverse; transform:translateX(50px); }
+.j-stop.show { opacity:1; transform:none; }
+@media(max-width:520px){
+  .j-stop,.j-stop.even{ flex-direction:column; transform:translateY(30px); }
+  .j-stop.show { transform:none; }
+}
+
+.j-icon {
+  width:54px; height:54px; flex-shrink:0;
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:1.6rem;
+  background:linear-gradient(135deg,var(--green-dark),var(--green-light));
+}
+.j-body { flex:1; }
+.j-title { font-size:1.05rem; font-weight:700; color:var(--green-dark); margin-bottom:5px; }
+.j-desc  { font-size:.88rem; color:var(--txt-mid); line-height:1.5; }
+.j-lesson {
+  margin-top:10px; padding:7px 13px;
+  background:var(--cream); border-left:3px solid var(--orange);
+  border-radius:4px; font-size:.8rem; color:var(--brown); font-style:italic;
+}
+
+/* ============================================================
+   SECTION 3 – MAP
+============================================================ */
+#map { background:linear-gradient(to bottom,#e8f5e9,var(--ivory)); }
+
+.map-wrapper {
+  max-width:760px; margin:0 auto;
+  background:#D7ECC8; border-radius:var(--radius);
+  overflow:hidden; box-shadow:var(--shadow-lg);
+}
+.map-svg { width:100%; display:block; }
+
+.map-pins-row {
+  display:flex; flex-wrap:wrap; gap:10px;
+  justify-content:center; padding:16px;
+}
+.map-pin-btn {
+  padding:9px 20px;
+  border:2px solid var(--green-light); border-radius:50px;
+  background:#fff; font-size:.85rem; font-weight:700;
+  color:var(--green-dark);
+  transition:all .2s;
+}
+.map-pin-btn:hover,.map-pin-btn.active {
+  background:var(--green-dark); border-color:var(--green-dark); color:#fff;
+}
+
+.map-popup {
+  display:none; background:#fff; border-radius:var(--radius-sm);
+  padding:20px 24px; margin:0 16px 16px;
+  border-left:4px solid var(--green-dark);
+  box-shadow:var(--shadow);
+  animation:popIn .28s ease;
+}
+@keyframes popIn{
+  from{ opacity:0; transform:translateY(8px); }
+  to  { opacity:1; transform:none; }
+}
+.map-popup.open { display:block; }
+.popup-name { font-size:1.05rem; color:var(--green-dark); margin-bottom:6px; font-weight:700; }
+.popup-desc { font-size:.87rem; color:var(--txt-mid); margin-bottom:6px; line-height:1.5; }
+.popup-chars{ font-size:.82rem; color:var(--brown); }
+
+/* ============================================================
+   SECTION 4 – CHARACTERS
+============================================================ */
+#chars { background:var(--cream); }
+
+.chars-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:22px; max-width:1020px; margin:0 auto;
+}
+@media(max-width:400px){ .chars-grid{ grid-template-columns:repeat(2,1fr); } }
+
+.flip-card { height:220px; perspective:1100px; }
+.flip-inner {
+  width:100%; height:100%;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+  transform-style:preserve-3d; position:relative;
+}
+.flip-card:hover .flip-inner,
+.flip-card.flipped .flip-inner { transform:rotateY(180deg); }
+.flip-front,.flip-back {
+  position:absolute; inset:0;
+  backface-visibility:hidden;
+  border-radius:var(--radius);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:16px; text-align:center;
+}
+.flip-front {
+  background:#fff; box-shadow:var(--shadow);
+  border:2px solid var(--green-light); cursor:pointer;
+}
+.flip-back {
+  background:linear-gradient(145deg,var(--green-dark),#1B5E20);
+  transform:rotateY(180deg); box-shadow:var(--shadow); cursor:pointer;
+  color:#fff;
+}
+.f-emoji { font-size:3rem; margin-bottom:8px; }
+.f-name  { font-size:.95rem; font-weight:700; color:var(--green-dark); }
+.f-role  { font-size:.72rem; color:var(--brown); margin-top:3px; }
+.b-name  { font-size:.9rem; font-weight:700; color:var(--yellow); margin-bottom:7px; }
+.b-trait { font-size:.75rem; opacity:.92; line-height:1.4; }
+.b-lesson{
+  margin-top:9px; padding-top:7px;
+  border-top:1px solid rgba(255,255,255,.25);
+  font-size:.7rem; font-style:italic; opacity:.85;
+}
+.hint { text-align:center; font-size:.8rem; color:var(--brown); margin-bottom:28px; }
+
+/* ============================================================
+   SECTION 5 – GROWTH
+============================================================ */
+#growth { background:var(--ivory); }
+
+.growth-grid {
+  display:grid; grid-template-columns:1fr 80px 1fr;
+  gap:20px; align-items:center; max-width:900px; margin:0 auto;
+}
+@media(max-width:680px){
+  .growth-grid{ grid-template-columns:1fr; }
+  .g-arrow{ transform:rotate(90deg); font-size:2rem !important; }
+}
+.g-card {
+  background:#fff; border-radius:var(--radius);
+  padding:30px 22px; text-align:center; box-shadow:var(--shadow);
+}
+.g-card.before{ border-top:5px solid var(--red-soft); }
+.g-card.after { border-top:5px solid var(--green-dark); }
+.g-emoji { font-size:3rem; margin-bottom:12px; }
+.g-title { font-size:1.15rem; margin-bottom:18px; }
+.g-card.before .g-title{ color:var(--red-soft); }
+.g-card.after  .g-title{ color:var(--green-dark); }
+.g-trait {
+  display:flex; align-items:center; gap:8px;
+  border-radius:10px; padding:10px 14px; margin:7px 0;
+  font-size:.88rem; font-weight:600;
+}
+.g-card.before .g-trait{ background:#ffebee; color:#c62828; }
+.g-card.after  .g-trait{ background:#e8f5e9; color:#1b5e20; }
+.g-arrow { font-size:3rem; text-align:center; color:var(--orange); }
+
+/* ============================================================
+   SECTION 6 – LESSONS
+============================================================ */
+#lessons { background:linear-gradient(to bottom,#e8f5e9,var(--cream)); }
+
+.lessons-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:22px; max-width:1000px; margin:0 auto;
+}
+.l-card {
+  background:#fff; border-radius:var(--radius);
+  padding:28px 20px; text-align:center;
+  box-shadow:var(--shadow);
+  border-bottom:4px solid var(--green-light);
+  opacity:0; transform:translateY(32px);
+  transition:opacity .6s ease, transform .6s ease, box-shadow .25s, border-color .25s;
+}
+.l-card.show { opacity:1; transform:none; }
+.l-card:hover {
+  box-shadow:var(--shadow-lg); border-bottom-color:var(--green-dark);
+  transform:translateY(-5px);
+}
+.l-icon  { font-size:2.6rem; margin-bottom:12px; }
+.l-title { font-size:1rem; font-weight:700; color:var(--green-dark); margin-bottom:8px; }
+.l-desc  { font-size:.84rem; color:var(--txt-mid); line-height:1.55; }
+
+/* ============================================================
+   SECTION 7 – QUIZ
+============================================================ */
+#quiz { background:var(--ivory); }
+
+.quiz-wrap { max-width:680px; margin:0 auto; }
+
+.q-progress { display:flex; gap:8px; justify-content:center; margin-bottom:30px; }
+.q-dot {
+  width:13px; height:13px; border-radius:50%;
+  background:#ddd; transition:all .3s;
+}
+.q-dot.done    { background:var(--green-dark); }
+.q-dot.current { background:var(--orange); transform:scale(1.35); }
+
+.q-box {
+  background:#fff; border-radius:24px; padding:36px 32px;
+  box-shadow:var(--shadow-lg); min-height:320px;
+}
+@media(max-width:480px){ .q-box{ padding:28px 18px; } }
+
+.q-emoji    { font-size:3rem; text-align:center; margin-bottom:14px; }
+.q-text     { font-size:1.05rem; font-weight:700; color:var(--green-dark); text-align:center; margin-bottom:24px; line-height:1.5; }
+.q-opts     { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:460px){ .q-opts{ grid-template-columns:1fr; } }
+
+.q-opt {
+  padding:14px 12px; border:2px solid #e0e0e0;
+  border-radius:14px; background:#fff;
+  font-size:.93rem; font-weight:600; color:var(--txt-mid);
+  transition:all .2s; line-height:1.35; text-align:left;
+}
+.q-opt:hover { border-color:var(--green-light); background:#f1f8f1; }
+.q-opt.correct { border-color:var(--green-dark); background:#e8f5e9; color:var(--green-dark); }
+.q-opt.wrong   { border-color:var(--red-soft);   background:#ffebee; color:#c62828; }
+.q-opt:disabled{ cursor:default; }
+
+/* Result screen */
+.q-result { display:none; text-align:center; padding:20px 0; }
+.r-badge   { font-size:5rem; display:block; margin-bottom:14px; }
+.r-score   { font-size:1.9rem; font-weight:800; color:var(--green-dark); margin-bottom:6px; }
+.r-title   { font-size:1.25rem; color:var(--orange); margin-bottom:10px; }
+.r-comment { font-size:.92rem; color:var(--txt-mid); margin-bottom:24px; }
+.r-btn {
+  padding:13px 36px;
+  background:linear-gradient(135deg,var(--green-dark),var(--green-light));
+  border:none; border-radius:50px;
+  font-family:'Baloo 2',cursive; font-size:1rem; font-weight:700;
+  color:#fff; box-shadow:var(--shadow);
+  transition:transform .25s;
+}
+.r-btn:hover{ transform:translateY(-3px); }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+  background:linear-gradient(to bottom,#E65100 0%,#BF360C 40%,#4E342E 100%);
+  padding:0 20px 48px; text-align:center; position:relative;
+}
+.footer-wave { display:block; width:100%; }
+.footer-cricket { font-size:3rem; display:block; margin:4px 0 14px; }
+.footer-quote {
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(1.05rem,3vw,1.55rem);
+  color:var(--yellow); margin-bottom:20px; line-height:1.6;
+}
+.footer-thanks { font-size:.88rem; color:rgba(255,255,255,.8); margin-bottom:8px; }
+.footer-credit { font-size:.8rem; color:rgba(255,255,255,.55); }
+.footer-credit em { color:var(--yellow); }
+</style>
+</head>
+<body>
+
+<!-- ===================== SCROLL TOP ===================== -->
+<button id="scrollTop" title="Lên đầu trang">↑</button>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-cricket">🦗</div>
+    <h1 class="hero-title">Dế Mèn Phiêu Lưu Ký</h1>
+    <p class="hero-subtitle">Tô Hoài • 1941</p>
+    <p id="hero-text"><span class="cursor-blink"></span></p>
+    <a href="#author" class="hero-btn">🌿 Bắt đầu hành trình</a>
+  </div>
+
+  <!-- Animated grass -->
+  <svg class="grass-bottom" viewBox="0 0 1440 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <rect x="0" y="108" width="1440" height="22" fill="#1B5E20"/>
+    <g fill="#2E7D32">
+      <ellipse class="grass-blade" style="animation-duration:2.3s;animation-delay:0s"    cx="30"   cy="112" rx="7" ry="38"/>
+      <ellipse class="grass-blade" style="animation-duration:2.7s;animation-delay:.2s"   cx="75"   cy="115" rx="6" ry="30"/>
+      <ellipse class="grass-blade" style="animation-duration:2.1s;animation-delay:.4s"   cx="120"  cy="108" rx="9" ry="46"/>
+      <ellipse class="grass-blade" style="animation-duration:3s;animation-delay:.15s"    cx="165"  cy="112" rx="7" ry="35"/>
+      <ellipse class="grass-blade" style="animation-duration:2.5s;animation-delay:.55s"  cx="210"  cy="110" rx="8" ry="42"/>
+      <ellipse class="grass-blade" style="animation-duration:2.2s;animation-delay:.3s"   cx="255"  cy="116" rx="6" ry="28"/>
+      <ellipse class="grass-blade" style="animation-duration:2.8s;animation-delay:.5s"   cx="300"  cy="108" rx="9" ry="48"/>
+      <ellipse class="grass-blade" style="animation-duration:2.4s;animation-delay:.1s"   cx="345"  cy="113" rx="7" ry="36"/>
+      <ellipse class="grass-blade" style="animation-duration:3.1s;animation-delay:.65s"  cx="390"  cy="110" rx="8" ry="40"/>
+      <ellipse class="grass-blade" style="animation-duration:2.3s;animation-delay:.35s"  cx="435"  cy="115" rx="6" ry="30"/>
+      <ellipse class="grass-blade" style="animation-duration:2.6s;animation-delay:.05s"  cx="480"  cy="108" rx="9" ry="44"/>
+      <ellipse class="grass-blade" style="animation-duration:2.9s;animation-delay:.45s"  cx="525"  cy="112" rx="7" ry="38"/>
+      <ellipse class="grass-blade" style="animation-duration:2.2s;animation-delay:.25s"  cx="570"  cy="110" rx="8" ry="42"/>
+      <ellipse class="grass-blade" style="animation-duration:3s;animation-delay:.6s"     cx="615"  cy="115" rx="6" ry="32"/>
+      <ellipse class="grass-blade" style="animation-duration:2.4s;animation-delay:.1s"   cx="660"  cy="108" rx="9" ry="46"/>
+      <ellipse class="grass-blade" style="animation-duration:2.7s;animation-delay:.4s"   cx="705"  cy="112" rx="7" ry="34"/>
+      <ellipse class="grass-blade" style="animation-duration:2.1s;animation-delay:.2s"   cx="750"  cy="110" rx="8" ry="40"/>
+      <ellipse class="grass-blade" style="animation-duration:2.8s;animation-delay:.5s"   cx="795"  cy="116" rx="6" ry="30"/>
+      <ellipse class="grass-blade" style="animation-duration:2.5s;animation-delay:.15s"  cx="840"  cy="108" rx="9" ry="45"/>
+      <ellipse class="grass-blade" style="animation-duration:3s;animation-delay:.35s"    cx="885"  cy="112" rx="7" ry="36"/>
+      <ellipse class="grass-blade" style="animation-duration:2.3s;animation-delay:.55s"  cx="930"  cy="110" rx="8" ry="40"/>
+      <ellipse class="grass-blade" style="animation-duration:2.6s;animation-delay:.3s"   cx="975"  cy="115" rx="6" ry="28"/>
+      <ellipse class="grass-blade" style="animation-duration:2.9s;animation-delay:.0s"   cx="1020" cy="108" rx="9" ry="48"/>
+      <ellipse class="grass-blade" style="animation-duration:2.2s;animation-delay:.45s"  cx="1065" cy="112" rx="7" ry="38"/>
+      <ellipse class="grass-blade" style="animation-duration:3.1s;animation-delay:.2s"   cx="1110" cy="110" rx="8" ry="42"/>
+      <ellipse class="grass-blade" style="animation-duration:2.4s;animation-delay:.6s"   cx="1155" cy="115" rx="6" ry="32"/>
+      <ellipse class="grass-blade" style="animation-duration:2.7s;animation-delay:.1s"   cx="1200" cy="108" rx="9" ry="44"/>
+      <ellipse class="grass-blade" style="animation-duration:2.1s;animation-delay:.4s"   cx="1245" cy="112" rx="7" ry="36"/>
+      <ellipse class="grass-blade" style="animation-duration:2.5s;animation-delay:.25s"  cx="1290" cy="110" rx="8" ry="40"/>
+      <ellipse class="grass-blade" style="animation-duration:2.8s;animation-delay:.5s"   cx="1335" cy="116" rx="6" ry="30"/>
+      <ellipse class="grass-blade" style="animation-duration:3s;animation-delay:.15s"    cx="1410" cy="108" rx="9" ry="46"/>
+    </g>
+  </svg>
+</section>
+
+<!-- ===================== SECTION 1 – AUTHOR ===================== -->
+<section id="author" class="section">
+  <div class="container">
+    <h2 class="sec-title reveal">✍️ Tác giả & Tác phẩm</h2>
+    <p class="sec-sub reveal">Nhà văn Tô Hoài và kiệt tác của nền văn học thiếu nhi Việt Nam</p>
+
+    <div class="author-grid reveal">
+      <!-- Left: Author -->
+      <div class="card card-green">
+        <div class="author-avatar">🖊️</div>
+        <h3 class="author-name">Tô Hoài</h3>
+        <p class="author-real">Tên thật: Nguyễn Sen</p>
+        <div class="info-row"><span class="info-icon">📅</span><span class="info-text">Sinh 27/09/1920 tại Hà Nội — Mất 06/07/2014</span></div>
+        <div class="info-row"><span class="info-icon">🎓</span><span class="info-text">Nhà văn, nhà báo, nhà hoạt động văn hóa lớn của Việt Nam</span></div>
+        <div class="info-row"><span class="info-icon">🏅</span><span class="info-text">Giải thưởng Hồ Chí Minh về Văn học Nghệ thuật (đợt I – 1996)</span></div>
+        <div class="info-row"><span class="info-icon">📚</span><span class="info-text">Tác giả của hơn 100 tác phẩm; bút lực sung mãn trải dài 7 thập kỷ</span></div>
+        <div class="tag-wrap">
+          <p class="tag-label">Tác phẩm tiêu biểu:</p>
+          <span class="tag">Dế Mèn Phiêu Lưu Ký</span>
+          <span class="tag">Vợ Chồng A Phủ</span>
+          <span class="tag">Miền Tây</span>
+          <span class="tag">Chiều Chiều</span>
+          <span class="tag">Cát Bụi Chân Ai</span>
+        </div>
+      </div>
+
+      <!-- Right: Book -->
+      <div class="card card-orange">
+        <h3 class="book-title">🦗 Dế Mèn Phiêu Lưu Ký</h3>
+        <div class="binfo">
+          <div class="binfo-label">Năm sáng tác</div>
+          <div class="binfo-val">1941 — khi Tô Hoài mới khoảng 20 tuổi</div>
+        </div>
+        <div class="binfo">
+          <div class="binfo-label">Thể loại</div>
+          <div class="binfo-val">Đồng thoại — truyện viễn tưởng cho thiếu nhi; nhân vật là côn trùng mang tâm hồn người</div>
+        </div>
+        <div class="binfo">
+          <div class="binfo-label">Giá trị nội dung</div>
+          <div class="binfo-val">Hành trình trưởng thành từ kiêu căng sang trách nhiệm; khát vọng tình bạn, công lý và hòa bình</div>
+        </div>
+        <div class="binfo">
+          <div class="binfo-label">Giá trị nghệ thuật</div>
+          <div class="binfo-val">Ngôn ngữ trong sáng, giàu hình ảnh; nhân hóa sinh động; miêu tả thiên nhiên tài tình</div>
+        </div>
+        <div class="binfo">
+          <div class="binfo-label">Tầm ảnh hưởng</div>
+          <div class="binfo-val">Được dịch ra hàng chục thứ tiếng; là cột mốc không thể thiếu của văn học thiếu nhi Việt Nam</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline reveal">
+      <h3 class="timeline-head">📖 Hành trình của tác phẩm qua năm tháng</h3>
+      <div class="tl-track">
+        <div class="tl-item"><div class="tl-dot">1941</div><p class="tl-text">Đăng lần đầu trên báo</p></div>
+        <div class="tl-item"><div class="tl-dot">1945</div><p class="tl-text">Xuất bản thành sách</p></div>
+        <div class="tl-item"><div class="tl-dot">1955</div><p class="tl-text">Đưa vào chương trình học</p></div>
+        <div class="tl-item"><div class="tl-dot">1970+</div><p class="tl-text">Dịch ra nhiều ngôn ngữ</p></div>
+        <div class="tl-item"><div class="tl-dot">Nay</div><p class="tl-text">Kinh điển thiếu nhi Việt Nam</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUOTE ===================== -->
+<div class="quote-strip">
+  <p>Tôi đã quen sống một mình, chẳng cần ai. Nhưng rồi tôi mới biết, con người sống cần nhau biết bao...</p>
+</div>
+
+<!-- ===================== SECTION 2 – JOURNEY ===================== -->
+<section id="journey" class="section">
+  <div class="container">
+    <h2 class="sec-title reveal">🗺️ Hành trình phiêu lưu</h2>
+    <p class="sec-sub reveal">Cuộn xuống để theo chân Dế Mèn qua từng chặng trưởng thành 🦗</p>
+
+    <div class="journey-wrap">
+
+      <div class="j-stop" data-snd="1">
+        <div class="j-icon">🦗</div>
+        <div class="j-body">
+          <div class="j-title">Dế Mèn sống kiêu căng</div>
+          <div class="j-desc">Thuở nhỏ, Dế Mèn đẹp trai, khỏe mạnh, ăn uống đủ đầy. Cậu tự hào về ngoại hình và sức lực, không cần nhờ cậy ai, coi thường những kẻ yếu hơn mình.</div>
+          <div class="j-lesson">💡 Kiêu ngạo thường đến từ sự thiếu trải nghiệm cuộc đời</div>
+        </div>
+      </div>
+
+      <div class="j-stop even" data-snd="1">
+        <div class="j-icon">🐦</div>
+        <div class="j-body">
+          <div class="j-title">Trêu chọc chị Cốc</div>
+          <div class="j-desc">Dế Mèn thiếu suy nghĩ, trêu đùa chị Cốc — một loài chim hung dữ. Cậu không lường được hậu quả từ trò đùa bốc đồng của mình.</div>
+          <div class="j-lesson">💡 Bốc đồng không lường hậu quả — đó là cái bẫy của kẻ trẻ người non dạ</div>
+        </div>
+      </div>
+
+      <div class="j-stop" data-snd="2">
+        <div class="j-icon">🌿</div>
+        <div class="j-body">
+          <div class="j-title">Dế Choắt qua đời</div>
+          <div class="j-desc">Chị Cốc nổi giận tấn công Dế Choắt — người hàng xóm yếu ớt vô tội. Dế Choắt gánh chịu bi kịch chỉ vì trò đùa thiếu trách nhiệm của Dế Mèn.</div>
+          <div class="j-lesson">💡 Hành động thiếu nghĩ có thể gây hậu quả không thể cứu vãn cho người khác</div>
+        </div>
+      </div>
+
+      <div class="j-stop even" data-snd="2">
+        <div class="j-icon">💔</div>
+        <div class="j-body">
+          <div class="j-title">Bài học đầu tiên</div>
+          <div class="j-desc">Trước khi trút hơi thở cuối, Dế Choắt tha thứ và nhắn nhủ: "Đừng kiêu căng. Hãy biết yêu thương." Dế Mèn xúc động đến tận tâm can — đây là vết thương và bài học đeo theo suốt cuộc đời.</div>
+          <div class="j-lesson">💡 Bài học đau thương nhất thường lại là bài học quý giá nhất</div>
+        </div>
+      </div>
+
+      <div class="j-stop" data-snd="1">
+        <div class="j-icon">🚶</div>
+        <div class="j-body">
+          <div class="j-title">Bắt đầu phiêu lưu</div>
+          <div class="j-desc">Dế Mèn quyết tâm rời bỏ hang quen thuộc, bước ra thế giới rộng lớn để tìm kiếm ý nghĩa sống và sửa chữa những sai lầm của mình.</div>
+          <div class="j-lesson">💡 Dũng cảm là biết bước ra khỏi vùng an toàn của chính mình</div>
+        </div>
+      </div>
+
+      <div class="j-stop even" data-snd="1">
+        <div class="j-icon">🤝</div>
+        <div class="j-body">
+          <div class="j-title">Giúp đỡ Nhà Trò</div>
+          <div class="j-desc">Dế Mèn gặp Nhà Trò đang bị bọn Nhện bắt nạt tàn nhẫn. Lần đầu tiên, cậu không vì mình mà đứng ra bảo vệ kẻ yếu thế hơn.</div>
+          <div class="j-lesson">💡 Lòng dũng cảm thật sự là sẵn sàng bảo vệ người yếu hơn mình</div>
+        </div>
+      </div>
+
+      <div class="j-stop" data-snd="1">
+        <div class="j-icon">🌍</div>
+        <div class="j-body">
+          <div class="j-title">Kết bạn với nhiều loài vật</div>
+          <div class="j-desc">Trên đường phiêu lưu, Dế Mèn gặp Xiến Tóc dũng mãnh, Bọ Ngựa kiêu hãnh, Chim Trả thông minh... Mỗi cuộc gặp gỡ là một bài học và một tình bạn mới.</div>
+          <div class="j-lesson">💡 Thế giới rộng lớn hơn chiếc hang của ta — mỗi cuộc gặp gỡ là cơ hội học hỏi</div>
+        </div>
+      </div>
+
+      <div class="j-stop even" data-snd="2">
+        <div class="j-icon">⚔️</div>
+        <div class="j-body">
+          <div class="j-title">Chống lại bất công</div>
+          <div class="j-desc">Dế Mèn không còn thụ động đứng nhìn. Cậu đứng lên đấu tranh cho lẽ phải, chống lại những kẻ lợi dụng sức mạnh để bắt nạt và áp bức kẻ yếu.</div>
+          <div class="j-lesson">💡 Công lý cần những người đủ dũng khí đứng lên bảo vệ</div>
+        </div>
+      </div>
+
+      <div class="j-stop" data-snd="2">
+        <div class="j-icon">🕊️</div>
+        <div class="j-body">
+          <div class="j-title">Khát vọng thế giới đại đồng</div>
+          <div class="j-desc">Sau tất cả những trải nghiệm, Dế Mèn ôm ấp một ước mơ cao đẹp: một thế giới nơi mọi loài cùng chung sống hòa bình, tôn trọng và yêu thương nhau.</div>
+          <div class="j-lesson">💡 Khát vọng hòa bình là đỉnh cao của sự trưởng thành</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 3 – MAP ===================== -->
+<section id="map" class="section">
+  <div class="container">
+    <h2 class="sec-title reveal">🗺️ Bản đồ hành trình</h2>
+    <p class="sec-sub reveal">Nhấn vào từng địa điểm để khám phá thế giới côn trùng</p>
+
+    <div class="map-wrapper reveal">
+      <!-- Illustrated SVG Map -->
+      <svg class="map-svg" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B3E5FC"/>
+            <stop offset="100%" stop-color="#C8E6C9"/>
+          </linearGradient>
+          <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+        </defs>
+        <!-- Sky BG -->
+        <rect width="720" height="380" fill="url(#sky)" rx="0"/>
+        <!-- Hills -->
+        <ellipse cx="600" cy="320" rx="200" ry="90" fill="#A5D6A7" opacity=".6"/>
+        <ellipse cx="100" cy="330" rx="160" ry="80" fill="#A5D6A7" opacity=".5"/>
+        <!-- Ground -->
+        <rect x="0" y="280" width="720" height="100" fill="#66BB6A"/>
+        <rect x="0" y="300" width="720" height="80"  fill="#43A047"/>
+        <!-- River -->
+        <path d="M0,195 Q80,175 160,200 Q260,230 360,205 Q460,182 560,215 Q640,240 720,220"
+              stroke="#64B5F6" stroke-width="18" fill="none" stroke-linecap="round" opacity=".75"/>
+        <path d="M0,198 Q80,178 160,203 Q260,233 360,208 Q460,185 560,218 Q640,243 720,223"
+              stroke="#90CAF9" stroke-width="8" fill="none" stroke-linecap="round" opacity=".5"/>
+        <!-- Winding path -->
+        <path d="M90,350 Q130,300 180,265 Q240,230 285,200 Q340,165 390,130 Q450,90 510,105 Q570,122 620,82"
+              stroke="#8D6E63" stroke-width="7" fill="none"
+              stroke-dasharray="14,7" stroke-linecap="round" opacity=".85"/>
+        <!-- Trees cluster right -->
+        <ellipse cx="630" cy="68" rx="36" ry="36" fill="#1B5E20" opacity=".8"/>
+        <ellipse cx="658" cy="58" rx="28" ry="28" fill="#2E7D32" opacity=".9"/>
+        <ellipse cx="605" cy="55" rx="26" ry="26" fill="#388E3C" opacity=".8"/>
+        <rect x="636" y="90" width="8" height="28" fill="#5D4037"/>
+        <!-- Trees left -->
+        <ellipse cx="40"  cy="115" rx="28" ry="28" fill="#1B5E20" opacity=".7"/>
+        <ellipse cx="62"  cy="105" rx="22" ry="22" fill="#2E7D32" opacity=".8"/>
+        <rect x="47" y="133" width="7" height="22" fill="#5D4037"/>
+        <!-- Sun -->
+        <circle cx="670" cy="38" r="28" fill="#FFD54F" opacity=".9"/>
+        <circle cx="670" cy="38" r="38" fill="#FFD54F" opacity=".15"/>
+        <!-- Map title -->
+        <text x="360" y="30" text-anchor="middle"
+              fill="#1B5E20" font-size="17" font-weight="bold"
+              font-family="'Baloo 2', cursive">Thế giới của Dế Mèn 🦗</text>
+
+        <!-- ---- LOCATION PINS ---- -->
+        <!-- 0: Hang Dế Mèn -->
+        <g onclick="mapClick(0)" style="cursor:pointer">
+          <circle cx="112" cy="342" r="20" fill="#FFA726" stroke="#fff" stroke-width="3"/>
+          <text x="112" y="348" text-anchor="middle" font-size="16">🏠</text>
+          <text x="112" y="372" text-anchor="middle" fill="#1B5E20" font-size="10" font-weight="bold" font-family="'Baloo 2',cursive">Hang Dế Mèn</text>
+        </g>
+        <!-- 1: Đồng Cỏ -->
+        <g onclick="mapClick(1)" style="cursor:pointer">
+          <circle cx="248" cy="245" r="20" fill="#66BB6A" stroke="#fff" stroke-width="3"/>
+          <text x="248" y="251" text-anchor="middle" font-size="16">🌿</text>
+          <text x="248" y="271" text-anchor="middle" fill="#1B5E20" font-size="10" font-weight="bold" font-family="'Baloo 2',cursive">Đồng Cỏ</text>
+        </g>
+        <!-- 2: Suối -->
+        <g onclick="mapClick(2)" style="cursor:pointer">
+          <circle cx="370" cy="200" r="20" fill="#42A5F5" stroke="#fff" stroke-width="3"/>
+          <text x="370" y="206" text-anchor="middle" font-size="16">🌊</text>
+          <text x="370" y="226" text-anchor="middle" fill="#1B5E20" font-size="10" font-weight="bold" font-family="'Baloo 2',cursive">Con Suối</text>
+        </g>
+        <!-- 3: Khu rừng -->
+        <g onclick="mapClick(3)" style="cursor:pointer">
+          <circle cx="468" cy="142" r="20" fill="#2E7D32" stroke="#fff" stroke-width="3"/>
+          <text x="468" y="148" text-anchor="middle" font-size="16">🌲</text>
+          <text x="468" y="168" text-anchor="middle" fill="#1B5E20" font-size="10" font-weight="bold" font-family="'Baloo 2',cursive">Khu Rừng</text>
+        </g>
+        <!-- 4: Đỉnh Cao -->
+        <g onclick="mapClick(4)" style="cursor:pointer">
+          <circle cx="584" cy="100" r="20" fill="#FFD54F" stroke="#fff" stroke-width="3"/>
+          <text x="584" y="106" text-anchor="middle" font-size="16">⛰️</text>
+          <text x="584" y="126" text-anchor="middle" fill="#1B5E20" font-size="10" font-weight="bold" font-family="'Baloo 2',cursive">Đỉnh Cao</text>
+        </g>
+
+        <!-- Dế Mèn walking -->
+        <text x="300" y="200" font-size="22" opacity=".9">🦗</text>
+      </svg>
+
+      <!-- Location buttons -->
+      <div class="map-pins-row">
+        <button class="map-pin-btn" onclick="mapClick(0)">🏠 Hang Dế Mèn</button>
+        <button class="map-pin-btn" onclick="mapClick(1)">🌿 Đồng Cỏ</button>
+        <button class="map-pin-btn" onclick="mapClick(2)">🌊 Con Suối</button>
+        <button class="map-pin-btn" onclick="mapClick(3)">🌲 Khu Rừng</button>
+        <button class="map-pin-btn" onclick="mapClick(4)">⛰️ Đỉnh Cao</button>
+      </div>
+
+      <!-- Popup -->
+      <div class="map-popup" id="map-popup">
+        <div class="popup-name"  id="popup-name"></div>
+        <div class="popup-desc"  id="popup-desc"></div>
+        <div class="popup-chars" id="popup-chars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 4 – CHARACTERS ===================== -->
+<section id="chars" class="section">
+  <div class="container">
+    <h2 class="sec-title reveal">🎭 Nhân vật</h2>
+    <p class="hint reveal">Nhấn hoặc hover vào thẻ để lật và khám phá!</p>
+
+    <div class="chars-grid reveal">
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="f-emoji">🦗</div>
+            <div class="f-name">Dế Mèn</div>
+            <div class="f-role">Nhân vật chính</div>
+          </div>
+          <div class="flip-back">
+            <div class="b-name">🦗 Dế Mèn</div>
+            <div class="b-trait">Kiêu căng → Trưởng thành và nghĩa hiệp</div>
+            <div class="b-trait" style="margin-top:6px">Vai trò: Người anh hùng trải nghiệm cuộc đời</div>
+            <div class="b-lesson">"Sai lầm là cơ hội để thay đổi"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="f-emoji">🥺</div>
+            <div class="f-name">Dế Choắt</div>
+            <div class="f-role">Người bạn tội nghiệp</div>
+          </div>
+          <div class="flip-back">
+            <div class="b-name">🥺 Dế Choắt</div>
+            <div class="b-trait">Hiền lành, yếu ớt, nhân hậu</div>
+            <div class="b-trait" style="margin-top:6px">Vai trò: Gương soi bài học đầu đời</div>
+            <div class="b-lesson">"Đừng kiêu căng. Hãy biết yêu thương"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="f-emoji">🐦</div>
+            <div class="f-name">Chị Cốc</div>
+            <div class="f-role">Kẻ nổi giận</div>
+          </div>
+          <div class="flip-back">
+            <div class="b-name">🐦 Chị Cốc</div>
+            <div class="b-trait">Dữ tợn, dễ nổi giận, mạnh mẽ</div>
+            <div class="b-trait" style="margin-top:6px">Vai trò: Tác nhân dẫn đến bi kịch</div>
+            <div class="b-lesson">Nhắc nhở về hậu quả trò đùa vô ý</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="f-emoji">🦋</div>
+            <div class="f-name">Nhà Trò</div>
+            <div class="f-role">Người được cứu giúp</div>
+          </div>
+          <div class="flip-back">
+            <div class="b-name">🦋 Nhà Trò</div>
+            <div class="b-trait">Yếu ớt, cô đơn, đáng thương</div>
+            <div class="b-trait" style="margin-top:6px">Vai trò: Thức tỉnh lòng trắc ẩn</div>
+            <div class="b-lesson">Người đầu tiên Dế Mèn bảo vệ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="f-emoji">⚔️</div>
+            <div class="f-name">Xiến Tóc</div>
+            <div class="f-role">Bạn đồng hành</div>
+          </div>
+          <div class="flip-back">
+            <div class="b-name">⚔️ Xiến Tóc</div>
+            <div class="b-trait">Dũng mãnh, thẳng thắn, chân thật</div>
+            <div class="b-trait" style="margin-top:6px">Vai trò: Bạn tri kỷ trên đường phiêu lưu</div>
+            <div class="b-lesson">Tình bạn vượt qua mọi khác biệt</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="f-emoji">🦟</div>
+            <div class="f-name">Bọ Ngựa</div>
+            <div class="f-role">Kẻ kiêu hãnh</div>
+          </div>
+          <div class="flip-back">
+            <div class="b-name">🦟 Bọ Ngựa</div>
+            <div class="b-trait">Kiêu hãnh, thích nổi tiếng, tự mãn</div>
+            <div class="b-trait" style="margin-top:6px">Vai trò: Gương phản chiếu tính kiêu ngạo</div>
+            <div class="b-lesson">Kiêu hãnh không thay thế được phẩm hạnh</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="f-emoji">🦅</div>
+            <div class="f-name">Chim Trả</div>
+            <div class="f-role">Người dẫn đường</div>
+          </div>
+          <div class="flip-back">
+            <div class="b-name">🦅 Chim Trả</div>
+            <div class="b-trait">Thông minh, từng trải, thấu hiểu</div>
+            <div class="b-trait" style="margin-top:6px">Vai trò: Người chỉ đường cho Dế Mèn</div>
+            <div class="b-lesson">Trí tuệ và kinh nghiệm là kho báu vô giá</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 5 – GROWTH ===================== -->
+<section id="growth" class="section">
+  <div class="container">
+    <h2 class="sec-title reveal">🌱 Dế Mèn trưởng thành như thế nào?</h2>
+    <p class="sec-sub reveal">Hành trình thay đổi từ bên trong — từ kiêu ngạo đến dũng cảm và nghĩa hiệp</p>
+
+    <div class="growth-grid reveal">
+      <div class="g-card before">
+        <div class="g-emoji">😤</div>
+        <h3 class="g-title">Dế Mèn lúc đầu</h3>
+        <div class="g-trait">😒 Kiêu căng, tự phụ</div>
+        <div class="g-trait">💥 Bốc đồng, thiếu suy nghĩ</div>
+        <div class="g-trait">🙈 Thích thể hiện bản thân</div>
+        <div class="g-trait">❌ Không quan tâm người khác</div>
+        <div class="g-trait">😡 Coi thường kẻ yếu hơn</div>
+      </div>
+
+      <div class="g-arrow">➡️</div>
+
+      <div class="g-card after">
+        <div class="g-emoji">🦸</div>
+        <h3 class="g-title">Dế Mèn sau hành trình</h3>
+        <div class="g-trait">✅ Trưởng thành, suy nghĩ chín chắn</div>
+        <div class="g-trait">🤝 Có trách nhiệm với người khác</div>
+        <div class="g-trait">💪 Dũng cảm và nghĩa hiệp</div>
+        <div class="g-trait">🕊️ Khát vọng hòa bình và công lý</div>
+        <div class="g-trait">❤️ Biết yêu thương và đồng cảm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 6 – LESSONS ===================== -->
+<section id="lessons" class="section">
+  <div class="container">
+    <h2 class="sec-title reveal">✨ Bài học từ tác phẩm</h2>
+    <p class="sec-sub reveal">Những giá trị sống đẹp mà nhà văn Tô Hoài gửi gắm qua câu chuyện</p>
+
+    <div class="lessons-grid">
+      <div class="l-card">
+        <div class="l-icon">⚖️</div>
+        <div class="l-title">Trách nhiệm</div>
+        <div class="l-desc">Hành động thiếu suy nghĩ có thể gây ra hậu quả không lường cho những người xung quanh ta.</div>
+      </div>
+      <div class="l-card">
+        <div class="l-icon">🤝</div>
+        <div class="l-title">Tình bạn</div>
+        <div class="l-desc">Bạn bè giúp ta trưởng thành hơn, nhìn thế giới rộng hơn và yêu cuộc sống hơn.</div>
+      </div>
+      <div class="l-card">
+        <div class="l-icon">🛡️</div>
+        <div class="l-title">Lòng dũng cảm</div>
+        <div class="l-desc">Dũng cảm thật sự là đứng ra bảo vệ người yếu thế và chiến đấu vì lẽ phải.</div>
+      </div>
+      <div class="l-card">
+        <div class="l-icon">🌱</div>
+        <div class="l-title">Sự trưởng thành</div>
+        <div class="l-desc">Sai lầm là cơ hội để thay đổi. Người trưởng thành không sợ nhìn nhận và sửa lỗi lầm.</div>
+      </div>
+      <div class="l-card">
+        <div class="l-icon">🕊️</div>
+        <div class="l-title">Khát vọng hòa bình</div>
+        <div class="l-desc">Mọi loài đều có thể chung sống hòa thuận nếu có đủ tình thương và sự tôn trọng lẫn nhau.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 7 – QUIZ ===================== -->
+<section id="quiz" class="section">
+  <div class="container">
+    <h2 class="sec-title reveal">🎯 Quiz tương tác</h2>
+    <p class="sec-sub reveal">Bạn hiểu Dế Mèn đến đâu rồi? Thử thách bản thân ngay nhé!</p>
+
+    <div class="quiz-wrap reveal">
+      <div class="q-progress" id="q-progress"></div>
+
+      <div class="q-box" id="q-box">
+        <!-- Question view -->
+        <div id="q-view">
+          <div class="q-emoji" id="q-emoji"></div>
+          <div class="q-text"  id="q-text"></div>
+          <div class="q-opts"  id="q-opts"></div>
+        </div>
+        <!-- Result view -->
+        <div class="q-result" id="q-result">
+          <span class="r-badge"   id="r-badge"></span>
+          <div  class="r-score"   id="r-score"></div>
+          <div  class="r-title"   id="r-title"></div>
+          <div  class="r-comment" id="r-comment"></div>
+          <button class="r-btn" onclick="quizRestart()">🔄 Chơi lại</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <svg class="footer-wave" viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,70 L0,48 Q60,24 120,46 Q200,70 280,40 Q360,12 440,44 Q520,72 600,40 Q680,10 760,42 Q840,70 920,40 Q1000,12 1080,44 Q1160,72 1240,42 Q1320,14 1380,44 L1440,48 L1440,70 Z"
+          fill="#E65100"/>
+  </svg>
+  <span class="footer-cricket">🦗</span>
+  <p class="footer-quote">"Mỗi chuyến phiêu lưu đều để lại một bài học."</p>
+  <p class="footer-thanks">Cảm ơn bạn đã đồng hành cùng Dế Mèn! 🌿</p>
+  <p class="footer-credit">
+    Dựa trên tác phẩm <em>Dế Mèn Phiêu Lưu Ký</em> của nhà văn <strong>Tô Hoài</strong> (1941)
+  </p>
+</footer>
+
+<!-- ===================================================================
+     JAVASCRIPT
+=================================================================== -->
+<script>
+/* -------- SCROLL-TOP -------- */
+const scrollTopBtn = document.getElementById('scrollTop');
+scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+window.addEventListener('scroll', () => {
+  scrollTopBtn.classList.toggle('show', window.scrollY > 500);
+});
+
+/* -------- TYPEWRITER -------- */
+const phrases = [
+  { text: 'Tôi là Dế Mèn...', pause: 1800 },
+  { text: 'Đây là câu chuyện về những chuyến phiêu lưu và bài học trưởng thành...', pause: 0 }
+];
+let pi = 0, ci = 0, erasing = false;
+const heroEl = document.getElementById('hero-text');
+
+function type() {
+  const { text, pause } = phrases[pi];
+  if (!erasing) {
+    if (ci < text.length) {
+      heroEl.innerHTML = text.slice(0, ++ci) + '<span class="cursor-blink"></span>';
+      setTimeout(type, 55);
+    } else if (pi < phrases.length - 1) {
+      setTimeout(() => { erasing = true; type(); }, pause);
+    }
+  } else {
+    if (ci > 0) {
+      heroEl.innerHTML = text.slice(0, --ci) + '<span class="cursor-blink"></span>';
+      setTimeout(type, 28);
+    } else {
+      erasing = false; pi++;
+      setTimeout(type, 300);
+    }
+  }
+}
+setTimeout(type, 900);
+
+/* -------- INTERSECTION OBSERVER (generic reveal) -------- */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.14 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* -------- JOURNEY STOPS -------- */
+const stopObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      const snd = parseInt(e.target.dataset.snd || '1');
+      if (!e.target.dataset.played) {
+        e.target.dataset.played = '1';
+        playTing(snd === 2);
+      }
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.j-stop').forEach(el => stopObs.observe(el));
+
+/* -------- LESSON CARDS staggered -------- */
+const lessonObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.2 });
+document.querySelectorAll('.l-card').forEach((el, i) => {
+  el.style.transitionDelay = i * 0.12 + 's';
+  lessonObs.observe(el);
+});
+
+/* -------- WEB AUDIO — gentle "ting" -------- */
+let audioCtx;
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playTing(double = false) {
+  try {
+    const ctx = getAudio();
+    const ring = (delay) => {
+      const osc  = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1047, ctx.currentTime + delay);
+      osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + delay + 0.6);
+      gain.gain.setValueAtTime(0.13, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.9);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime  + delay + 0.9);
+    };
+    ring(0);
+    if (double) ring(0.32);
+  } catch (_) {}
+}
+document.addEventListener('click', () => { try { getAudio(); } catch(_){} }, { once: true });
+
+/* -------- MAP -------- */
+const mapData = [
+  { name: '🏠 Hang Dế Mèn',
+    desc: 'Nơi Dế Mèn sinh ra và lớn lên. Một cái hang dưới gốc cây, ấm áp nhưng tù túng — chiếc nôi của tuổi thơ kiêu ngạo.',
+    chars: '👥 Dế Mèn, Dế Choắt' },
+  { name: '🌿 Đồng Cỏ',
+    desc: 'Nơi Dế Mèn sống kiêu căng, bắt đầu trêu chị Cốc và gây ra bi kịch đau lòng cho Dế Choắt.',
+    chars: '👥 Dế Mèn, Chị Cốc, Dế Choắt' },
+  { name: '🌊 Con Suối',
+    desc: 'Dế Mèn gặp Nhà Trò đang bị bọn Nhện áp bức. Đây là lần đầu tiên cậu đứng ra bảo vệ kẻ yếu thế hơn mình.',
+    chars: '👥 Dế Mèn, Nhà Trò, Bọn Nhện' },
+  { name: '🌲 Khu Rừng',
+    desc: 'Nơi Dế Mèn gặp nhiều nhân vật kỳ thú, học thêm bài học về sự đa dạng, khiêm tốn và tình bạn.',
+    chars: '👥 Dế Mèn, Xiến Tóc, Bọ Ngựa' },
+  { name: '⛰️ Đỉnh Cao',
+    desc: 'Điểm đến cuối hành trình. Nơi Dế Mèn nhìn rộng ra thế giới và ôm ấp khát vọng về thế giới đại đồng.',
+    chars: '👥 Dế Mèn, Chim Trả' }
+];
+let activePin = -1;
+function mapClick(i) {
+  const popup = document.getElementById('map-popup');
+  const btns  = document.querySelectorAll('.map-pin-btn');
+  if (activePin === i) {
+    popup.classList.remove('open');
+    btns[i].classList.remove('active');
+    activePin = -1; return;
+  }
+  btns.forEach(b => b.classList.remove('active'));
+  btns[i].classList.add('active');
+  activePin = i;
+  document.getElementById('popup-name').textContent  = mapData[i].name;
+  document.getElementById('popup-desc').textContent  = mapData[i].desc;
+  document.getElementById('popup-chars').textContent = mapData[i].chars;
+  popup.classList.remove('open');
+  requestAnimationFrame(() => popup.classList.add('open'));
+}
+
+/* -------- QUIZ -------- */
+const questions = [
+  { emoji:'🏠', q:'Dế Mèn sống ở đâu khi bắt đầu câu chuyện?',
+    opts:['Trên ngọn cây','Trong hang dưới gốc cây','Dưới lòng đất','Bên bờ suối'], ans:1 },
+  { emoji:'🐦', q:'Dế Mèn trêu chọc loài nào dẫn đến bi kịch cho Dế Choắt?',
+    opts:['Bọ Ngựa','Chim Sẻ','Chị Cốc','Xiến Tóc'], ans:2 },
+  { emoji:'💔', q:'Dế Choắt nói gì trước khi qua đời?',
+    opts:['Hãy trả thù cho ta','Đừng kiêu căng, hãy biết yêu thương','Hãy trốn đi nhanh','Cậu thật tàn nhẫn'], ans:1 },
+  { emoji:'🦋', q:'Nhà Trò là ai trong tác phẩm?',
+    opts:['Bạn thân của Dế Mèn','Kẻ thù của Dế Mèn','Người yếu thế được Dế Mèn bảo vệ','Con gái chị Cốc'], ans:2 },
+  { emoji:'📚', q:'Nhà văn Tô Hoài viết tác phẩm này vào năm nào?',
+    opts:['1930','1941','1950','1945'], ans:1 },
+  { emoji:'🌍', q:'Điều Dế Mèn mơ ước cuối hành trình là gì?',
+    opts:['Trở về hang cũ','Tìm kho báu','Thế giới mọi loài chung sống hòa bình','Trở thành vua côn trùng'], ans:2 },
+  { emoji:'✍️', q:'Tên thật của nhà văn Tô Hoài là gì?',
+    opts:['Nguyễn Tuân','Nguyễn Sen','Nguyễn Du','Trần Đăng Khoa'], ans:1 },
+];
+
+let qIdx = 0, score = 0, qAnswered = false;
+
+function renderQuiz() {
+  const prog = document.getElementById('q-progress');
+  prog.innerHTML = questions.map((_,i) =>
+    `<div class="q-dot ${i<qIdx?'done':i===qIdx?'current':''}"></div>`
+  ).join('');
+
+  if (qIdx >= questions.length) { showResult(); return; }
+
+  qAnswered = false;
+  const q = questions[qIdx];
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-text').textContent  = q.q;
+  document.getElementById('q-opts').innerHTML = q.opts.map((o,i) =>
+    `<button class="q-opt" onclick="answerQ(${i})">${o}</button>`
+  ).join('');
+  document.getElementById('q-view').style.display = '';
+  document.getElementById('q-result').style.display = 'none';
+}
+
+function answerQ(i) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const q = questions[qIdx];
+  document.querySelectorAll('.q-opt').forEach((b,j) => {
+    b.disabled = true;
+    if (j === q.ans) b.classList.add('correct');
+    else if (j === i) b.classList.add('wrong');
+  });
+  if (i === q.ans) { score++; playTing(false); }
+  setTimeout(() => { qIdx++; renderQuiz(); }, 1200);
+}
+
+function showResult() {
+  document.getElementById('q-view').style.display   = 'none';
+  document.getElementById('q-result').style.display = 'block';
+  const r = score / questions.length;
+  let badge, title, comment;
+  if (r >= 6/7) {
+    badge='🏆'; title='Nhà Thám Hiểm Đồng Cỏ!';
+    comment=`Xuất sắc! Bạn thuộc lòng câu chuyện của Dế Mèn rồi. (${score}/${questions.length} câu đúng)`;
+  } else if (r >= 4/7) {
+    badge='⭐'; title='Người Bạn Của Dế Mèn!';
+    comment=`Khá lắm! Đọc lại một chút nữa là bạn sẽ thành chuyên gia thôi! (${score}/${questions.length} câu đúng)`;
+  } else {
+    badge='🌱'; title='Chú Dế Con Mới Lớn!';
+    comment=`Hãy đọc lại câu chuyện để khám phá thêm nhé! (${score}/${questions.length} câu đúng)`;
+  }
+  document.getElementById('r-badge').textContent   = badge;
+  document.getElementById('r-title').textContent   = title;
+  document.getElementById('r-comment').textContent = comment;
+  document.getElementById('r-score').textContent   = `${score}/${questions.length} câu đúng`;
+}
+
+function quizRestart() {
+  qIdx = 0; score = 0; qAnswered = false;
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
